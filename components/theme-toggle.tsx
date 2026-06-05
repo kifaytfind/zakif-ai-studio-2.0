@@ -1,10 +1,16 @@
 "use client"
 
 import { Monitor, Moon, Sun } from "lucide-react"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/components/providers"
 import { useEffect, useState } from "react"
 
-const themes = [
+type ThemeValue = "light" | "dark" | "system"
+
+const themes: Array<{
+  value: ThemeValue
+  label: string
+  icon: typeof Sun
+}> = [
   { value: "light", label: "Light", icon: Sun },
   { value: "dark", label: "Dark", icon: Moon },
   { value: "system", label: "System", icon: Monitor },

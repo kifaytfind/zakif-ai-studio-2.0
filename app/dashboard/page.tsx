@@ -1,79 +1,17 @@
-import {
-  Activity,
-  ArrowUpRight,
-  Boxes,
-  Brain,
-  ChartSpline,
-  ChevronRight,
-  Command,
-  CreditCard,
-  DatabaseZap,
-  Layers3,
-  LogOut,
-  MessageSquareText,
-  PanelLeft,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  WandSparkles,
-} from "lucide-react"
+import type { ComponentType } from "react"
+import { ArrowRight, Archive, Box, Camera, Film, Headphones, Home, LogOut, Mic2, User, UserCircle2, Wallet } from "lucide-react"
 import { redirect } from "next/navigation"
 
-import { Badge } from "@/components/ui/badge"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { createInsForgeServerClient } from "@/lib/insforge/server"
-import { cn } from "@/lib/utils"
 
 const navItems = [
-  { label: "Studio", icon: Sparkles, active: true },
-  { label: "Prompt Lab", icon: MessageSquareText },
-  { label: "Models", icon: Brain },
-  { label: "Datasets", icon: DatabaseZap },
-  { label: "Billing", icon: CreditCard },
-]
-
-const stats = [
-  {
-    label: "Active workflows",
-    value: "24",
-    delta: "+12.4%",
-    icon: WandSparkles,
-    tone: "bg-primary text-primary-foreground",
-  },
-  {
-    label: "Model runs",
-    value: "18.7k",
-    delta: "+8.1%",
-    icon: ChartSpline,
-    tone: "bg-accent text-accent-foreground",
-  },
-  {
-    label: "Avg. latency",
-    value: "720ms",
-    delta: "-4.8%",
-    icon: Activity,
-    tone: "bg-secondary text-secondary-foreground",
-  },
-]
-
-const activities = [
-  "Brand voice evaluator finished a 420 prompt batch",
-  "GPT-4.1 routing policy promoted to production",
-  "Image concept board exported for review",
-  "New safety guardrail passed regression checks",
-]
-
-const studioResources = [
-  { title: "Prompt systems", copy: "42 reusable prompt blocks", icon: Boxes },
-  { title: "Safety checks", copy: "12 policies monitored", icon: ShieldCheck },
-  { title: "Model routing", copy: "3 providers connected", icon: Brain },
+  { label: "Home", icon: Home, active: true },
+  { label: "AI Video Agent", icon: Film },
+  { label: "AI Video Avatar", icon: Camera },
+  { label: "Avatar", icon: User },
+  { label: "AI Voice Cloning", icon: Headphones },
+  { label: "My Library", icon: Box },
 ]
 
 export default async function DashboardPage() {
@@ -90,218 +28,172 @@ export default async function DashboardPage() {
       ? user.profile.name
       : user.email.split("@")[0]
 
+  const featureCards = [
+    {
+      title: "AI Video Agent",
+      description: "Build dynamic assistants that interact through video workflows.",
+      background: "/bg-ai-video-agent.svg",
+      icon: Film,
+    },
+    {
+      title: "AI Video Avatar",
+      description: "Create expressive video avatars for tutorials and demos.",
+      background: "/bg-ai-video-avatar.svg",
+      icon: Camera,
+    },
+    {
+      title: "Avatar Studio",
+      description: "Design polished personas for your campaigns and brand.",
+      background: "/bg-avatar.svg",
+      icon: UserCircle2,
+    },
+    {
+      title: "AI Voice Cloning",
+      description: "Generate natural voiceovers with custom character and tone.",
+      background: "/bg-ai-voice-cloning.svg",
+      icon: Mic2,
+    },
+    {
+      title: "My Library",
+      description: "Organize all your assets, templates, and media in one place.",
+      background: "/bg-my-library.svg",
+      icon: Archive,
+    },
+  ]
+
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <div className="flex min-h-screen">
-        <aside className="hidden w-72 shrink-0 border-r border-sidebar-border bg-sidebar px-5 py-6 text-sidebar-foreground lg:flex lg:flex-col">
-          <div className="flex items-center gap-3 px-2">
-            <div className="flex size-10 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground shadow-lg shadow-primary/20">
-              <Sparkles className="size-5" />
+      <div className="flex min-h-screen flex-col lg:flex-row">
+        <aside className="border-b border-border bg-card lg:border-b-0 lg:border-r lg:w-80 lg:shrink-0 lg:flex lg:flex-col">
+          <div className="px-6 py-6 lg:px-8">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-primary text-primary-foreground shadow-lg shadow-primary/20">
+                <Wallet className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold">Zakif AI Studio</p>
+                <p className="text-xs text-muted-foreground">Creative command center</p>
+              </div>
             </div>
-            <div>
-              <p className="text-sm font-semibold">Zakif AI Studio</p>
-              <p className="text-xs text-muted-foreground">SaaS command center</p>
+
+            <div className="mt-8 space-y-1">
+              {navItems.map((item) => {
+                const Icon = item.icon
+                return (
+                  <button
+                    key={item.label}
+                    type="button"
+                    className={`flex w-full items-center gap-3 rounded-3xl px-4 py-3 text-left text-sm font-medium transition ${
+                      item.active
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:bg-primary/5 hover:text-foreground"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    {item.label}
+                  </button>
+                )
+              })}
             </div>
           </div>
 
-          <nav className="mt-8 space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon
-              return (
-                <a
-                  key={item.label}
-                  href="#"
-                  className={cn(
-                    "flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition",
-                    item.active
-                      ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm"
-                      : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                  )}
-                >
-                  <Icon className="size-4" />
-                  {item.label}
-                </a>
-              )
-            })}
-          </nav>
-
-          <div className="mt-auto rounded-lg border border-sidebar-border bg-background/70 p-4 shadow-sm">
-            <div className="flex items-center gap-2 text-sm font-medium">
-              <ShieldCheck className="size-4 text-primary" />
-              InsForge secured
+          <div className="mt-auto border-t border-border bg-background/80 px-6 py-6 lg:px-8">
+            <div className="rounded-3xl border border-border bg-muted/50 p-4 backdrop-blur">
+              <div className="mb-4 flex items-center justify-between text-sm font-semibold">
+                <span>User billing settings</span>
+                <ArrowRight className="h-4 w-4" />
+              </div>
+              <div className="space-y-3 text-sm text-muted-foreground">
+                <div className="rounded-2xl bg-background/80 px-3 py-3">
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Plan</p>
+                  <p className="mt-1 font-medium">Creator Pro</p>
+                </div>
+                <div className="rounded-2xl bg-background/80 px-3 py-3">
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Available credits</p>
+                  <p className="mt-1 text-xl font-semibold">3,400</p>
+                </div>
+              </div>
             </div>
-            <p className="mt-2 text-xs leading-5 text-muted-foreground">
-              Auth, sessions, and refresh cookies are managed through the
-              connected backend.
-            </p>
           </div>
         </aside>
 
         <section className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-10 border-b border-border bg-background/80 px-4 py-4 backdrop-blur-xl sm:px-6 lg:px-8">
-            <div className="flex items-center gap-3">
-              <button
-                className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground lg:hidden"
-                type="button"
-                aria-label="Open navigation"
-              >
-                <PanelLeft className="size-4" />
-              </button>
-
-              <div className="hidden h-10 min-w-72 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm text-muted-foreground shadow-sm md:flex">
-                <Search className="size-4" />
-                Search prompts, runs, datasets
-                <kbd className="ml-auto rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px]">
-                  ⌘K
-                </kbd>
+          <header className="sticky top-0 z-10 border-b border-border bg-background/90 px-6 py-4 backdrop-blur lg:px-10">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-sm uppercase tracking-[0.35em] text-primary">Dashboard</p>
+                <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+                  Welcome back, {displayName}
+                </h1>
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+                  Explore your studio and jump into AI video, avatars, voice cloning, and library workflows.
+                </p>
               </div>
 
-              <div className="ml-auto flex items-center gap-3">
+              <div className="flex items-center gap-3">
                 <ThemeToggle />
-                <div className="hidden text-right sm:block">
-                  <p className="text-sm font-medium">{displayName}</p>
-                  <p className="text-xs text-muted-foreground">{user.email}</p>
+                <div className="rounded-3xl border border-border bg-card px-4 py-3 text-sm">
+                  <p className="text-muted-foreground">Signed in as</p>
+                  <p className="font-medium">{displayName}</p>
                 </div>
-                <form action="/api/auth/sign-out" method="post">
-                  <button
-                    className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition hover:bg-muted hover:text-foreground"
-                    type="submit"
-                    aria-label="Sign out"
-                    title="Sign out"
-                  >
-                    <LogOut className="size-4" />
-                  </button>
-                </form>
               </div>
             </div>
           </header>
 
-          <div className="space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-            <section className="overflow-hidden rounded-lg border border-border bg-[linear-gradient(135deg,var(--card),color-mix(in_oklch,var(--accent),transparent_78%))] p-6 shadow-xl shadow-foreground/[0.05]">
-              <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-                <div>
-                  <Badge variant="secondary" className="mb-4">
-                    <Command className="size-3" />
-                    Premium workspace
-                  </Badge>
-                  <h1 className="max-w-3xl text-3xl font-semibold tracking-normal sm:text-4xl">
-                    Good to see you, {displayName}. Your AI studio is ready.
-                  </h1>
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
-                    Monitor model usage, refine prompt systems, and prepare
-                    production AI experiences from one focused dashboard.
-                  </p>
-                </div>
-                <a
-                  href="#"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition hover:bg-primary/90"
-                >
-                  New workflow
-                  <ArrowUpRight className="size-4" />
-                </a>
+          <div className="px-6 py-8 sm:px-8 lg:px-10">
+            <div className="grid gap-4 lg:grid-cols-[1.35fr_0.85fr]">
+              <div className="grid gap-4 lg:grid-cols-2 lg:grid-rows-[280px_220px]">
+                {featureCards.slice(0, 3).map((card) => (
+                  <FeatureCard key={card.title} {...card} />
+                ))}
               </div>
-            </section>
 
-            <section className="grid gap-4 md:grid-cols-3">
-              {stats.map((stat) => {
-                const Icon = stat.icon
-                return (
-                  <Card key={stat.label} className="rounded-lg shadow-lg shadow-foreground/[0.04]">
-                    <CardHeader className="flex-row items-start justify-between space-y-0">
-                      <div>
-                        <CardDescription>{stat.label}</CardDescription>
-                        <CardTitle className="mt-2 text-3xl font-semibold">
-                          {stat.value}
-                        </CardTitle>
-                      </div>
-                      <div className={cn("flex size-10 items-center justify-center rounded-lg", stat.tone)}>
-                        <Icon className="size-5" />
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground">
-                        <span className="font-medium text-emerald-600 dark:text-emerald-400">
-                          {stat.delta}
-                        </span>{" "}
-                        compared with last week
-                      </p>
-                    </CardContent>
-                  </Card>
-                )
-              })}
-            </section>
-
-            <section className="grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
-              <Card className="rounded-lg shadow-lg shadow-foreground/[0.04]">
-                <CardHeader>
-                  <CardTitle>Launch pipeline</CardTitle>
-                  <CardDescription>
-                    High-value AI workflows moving through your studio.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {[
-                    ["Customer support copilot", "Eval pass rate", "94%"],
-                    ["Creative brief generator", "Human review", "Ready"],
-                    ["Sales email optimizer", "Dataset freshness", "2h"],
-                  ].map(([title, label, value]) => (
-                    <div
-                      key={title}
-                      className="flex items-center gap-4 rounded-lg border border-border bg-background p-4"
-                    >
-                      <div className="flex size-10 items-center justify-center rounded-lg bg-muted">
-                        <Layers3 className="size-4 text-primary" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium">{title}</p>
-                        <p className="text-xs text-muted-foreground">{label}</p>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm font-semibold">
-                        {value}
-                        <ChevronRight className="size-4 text-muted-foreground" />
-                      </div>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-
-              <Card className="rounded-lg shadow-lg shadow-foreground/[0.04]">
-                <CardHeader>
-                  <CardTitle>Studio activity</CardTitle>
-                  <CardDescription>
-                    Recent events from your AI operations.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {activities.map((item, index) => (
-                    <div key={item} className="flex gap-3">
-                      <div className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-lg bg-accent text-xs font-semibold text-accent-foreground">
-                        {index + 1}
-                      </div>
-                      <p className="text-sm leading-6 text-muted-foreground">
-                        {item}
-                      </p>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            </section>
-
-            <section className="grid gap-4 lg:grid-cols-3">
-              {studioResources.map(({ title, copy, icon: Icon }) => (
-                <div
-                  key={title}
-                  className="rounded-lg border border-border bg-card p-5 shadow-lg shadow-foreground/[0.04]"
-                >
-                  <Icon className="size-5 text-primary" />
-                  <h2 className="mt-4 text-sm font-semibold">{title}</h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{copy}</p>
-                </div>
-              ))}
-            </section>
+              <div className="grid gap-4">
+                {featureCards.slice(3).map((card) => (
+                  <FeatureCard key={card.title} {...card} />
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       </div>
     </main>
+  )
+}
+
+function FeatureCard({
+  title,
+  description,
+  background,
+  icon: Icon,
+}: {
+  title: string
+  description: string
+  background: string
+  icon: ComponentType<{ className?: string }>
+}) {
+  return (
+    <div
+      className="relative overflow-hidden rounded-[2rem] shadow-xl shadow-foreground/[0.06]"
+      style={{
+        backgroundImage: `url('${background}')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent" />
+      <div className="relative p-6 lg:p-8 text-white">
+        <div className="flex items-center justify-between gap-4">
+          <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.35em] text-white/80">
+            {title}
+          </span>
+          <div className="flex h-11 w-11 items-center justify-center rounded-3xl bg-white/15 text-white shadow-sm">
+            <Icon className="h-5 w-5" />
+          </div>
+        </div>
+        <h2 className="mt-6 text-2xl font-semibold tracking-tight">{title}</h2>
+        <p className="mt-3 max-w-md text-sm text-slate-200/90">{description}</p>
+      </div>
+    </div>
   )
 }
