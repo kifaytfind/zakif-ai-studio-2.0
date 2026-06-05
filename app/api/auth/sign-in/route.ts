@@ -38,10 +38,10 @@ export async function POST(request: Request) {
 
   // Ensure a user row exists in the application users table (non-blocking)
   try {
-    await client.from("users").insert([
+    await client.database.from("users").insert([
       {
         id: data.user?.id,
-        name: data.user?.name ?? null,
+        name: data.user?.profile?.name ?? null,
         email: data.user?.email ?? email,
       },
     ])

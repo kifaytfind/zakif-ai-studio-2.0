@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <radialGradient id="pulse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.2" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="#020617" />
+  <ellipse cx="600" cy="380" rx="360" ry="220" fill="url(#pulse)" />
+  <path d="M360 280C420 260 540 300 620 280C700 260 820 300 900 260" stroke="#38bdf8" stroke-width="32" fill="none" stroke-linecap="round" opacity="0.86" />
+  <path d="M360 520C420 540 540 520 620 540C700 560 820 540 900 560" stroke="#a78bfa" stroke-width="28" fill="none" stroke-linecap="round" opacity="0.72" />
+  <rect x="430" y="200" width="340" height="320" rx="60" fill="#0b1220" opacity="0.9" />
+  <circle cx="600" cy="360" r="50" fill="#e0f2fe" opacity="0.9" />
+  <path d="M600 420L600 540" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" />
+  <path d="M570 480H630" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" />
+</svg>

@@ -45,10 +45,10 @@ export async function POST(request: Request) {
   if (data?.accessToken) {
     // Persist a user row in the database for application-level user data.
     try {
-      await client.from("users").insert([
+      await client.database.from("users").insert([
         {
           id: data.user?.id,
-          name: data.user?.name ?? name,
+          name: data.user?.profile?.name ?? name,
           email: data.user?.email ?? email,
         },
       ])
@@ -72,10 +72,10 @@ export async function POST(request: Request) {
   // `data.user` object is still available; persist a users row non-blocking.
   if (data?.user) {
     try {
-      await client.from("users").insert([
+      await client.database.from("users").insert([
         {
           id: data.user.id,
-          name: data.user.name ?? name,
+          name: data.user.profile?.name ?? name,
           email: data.user.email ?? email,
         },
       ])

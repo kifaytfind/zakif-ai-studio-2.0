@@ -1,5 +1,10 @@
+import { Suspense } from "react"
 import { AuthPanel } from "@/components/auth/auth-panel"
 
 export default function SignInPage() {
-  return <AuthPanel mode="sign-in" />
+  return (
+    <Suspense fallback={null}>
+      <AuthPanel mode="sign-in" />
+    </Suspense>
+  )
 }
